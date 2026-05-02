@@ -1,0 +1,129 @@
+.about-section {
+  padding: 120px 0;
+  background: var(--dark2);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image-wrapper {
+  position: relative;
+}
+
+.about-image {
+  height: 600px;
+  border-radius: 30px;
+  background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.2);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--glass-border);
+}
+
+.experience-badge {
+  position: absolute;
+  bottom: 40px;
+  right: -30px;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 30px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 15px 30px rgba(245, 166, 35, 0.4);
+  transform: rotate(5deg);
+}
+
+.experience-badge .number {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.experience-badge .text {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.about-lead {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 40px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.feature-text h4 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: var(--gold);
+}
+
+.feature-text p {
+  color: var(--gray);
+  font-size: 0.95rem;
+}
+
+.about-quote {
+  padding: 30px;
+  border-left: 4px solid var(--gold);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 20px 20px 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.about-quote .author {
+  display: block;
+  margin-top: 15px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .about-image { height: 400px; }
+  .experience-badge { right: 20px; }
+}

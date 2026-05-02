@@ -1,0 +1,56 @@
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">🍗 Nuestro Menú</span>
+      <h2 class="section-title">Sabores que <span class="gold">Enamoran</span></h2>
+      <p class="section-desc">Descubre nuestra variedad de platos preparados con los ingredientes más frescos y nuestra receta secreta.</p>
+    </div>
+    <div class="menu-filters animate-on-scroll" role="group" aria-label="Filtrar menú">
+      @for (filter of filters; track filter.value) {
+        <button
+          class="filter-btn"
+          [class.active]="activeFilter() === filter.value"
+          (click)="setFilter(filter.value)"
+          [attr.aria-pressed]="activeFilter() === filter.value"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+    <div class="menu-grid">
+      @for (item of filteredItems(); track item.name) {
+        <div class="menu-card animate-on-scroll" (click)="openDetail(item)">
+          @if (item.badge) {
+            <div class="card-badge" [class.hot]="item.badgeType === 'hot'">
+              {{ item.badge }}
+            </div>
+          }
+          <div class="card-img" [style.background-image]="'url(' + item.image + ')'">
+            <div class="card-overlay" [class]="item.category"></div>
+          </div>
+          <div class="card-content">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="card-footer">
+              <span class="price">${{ item.price.toFixed(2) }}</span>
+              <button
+                (click)="addToCart(item, $event)"
+                class="btn-add"
+                [attr.aria-label]="'Añadir ' + item.name + ' al carrito'"
+              >
+                Añadir 🛒
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (selectedItem()) {
+    <app-product-modal 
+      [item]="selectedItem()" 
+      (close)="closeDetail()" 
+    />
+  }
+</section>

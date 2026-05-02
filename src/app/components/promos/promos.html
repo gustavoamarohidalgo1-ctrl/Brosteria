@@ -1,0 +1,42 @@
+<section class="promos-section" id="promociones">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">🎉 Ofertas Especiales</span>
+      <h2 class="section-title">Promociones <span class="gold">Irresistibles</span></h2>
+      <p class="promo-subtitle">Válidas solo por el día de hoy:</p>
+      <app-countdown />
+    </div>
+    <div class="promos-grid">
+      @for (promo of promos; track promo.title) {
+        <div
+          class="promo-card animate-on-scroll"
+          [class.promo-main]="promo.isMain"
+          [class.promo-small]="!promo.isMain"
+        >
+          @if (promo.isMain) {
+            <div class="promo-bg"></div>
+          }
+          <div class="promo-content">
+            <span class="promo-tag">{{ promo.tag }}</span>
+            <h3>{{ promo.title }}</h3>
+            <p>{{ promo.description }}</p>
+            @if (promo.oldPrice && promo.newPrice) {
+              <span class="promo-price">
+                <span class="old-price">${{ promo.oldPrice.toFixed(2) }}</span>
+                <span class="new-price">${{ promo.newPrice.toFixed(2) }}</span>
+              </span>
+            }
+            <a
+              [href]="getWhatsAppUrl(promo)"
+              target="_blank"
+              rel="noopener noreferrer"
+              [class]="promo.isMain ? 'btn btn-primary' : 'btn btn-secondary btn-sm'"
+            >
+              {{ promo.buttonText }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

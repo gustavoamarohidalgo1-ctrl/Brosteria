@@ -1,0 +1,37 @@
+<section class="hero" id="inicio">
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-particles" #particlesContainer aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge animate-on-scroll" aria-label="Número 1 en Pollo Broaster">🔥 #1 en Pollo Broaster</div>
+    <h1 class="hero-title animate-on-scroll">
+      Crujiente por fuera,<br>
+      <span class="gold">Jugoso por dentro</span>
+    </h1>
+    <p class="hero-subtitle animate-on-scroll">Pollo broaster preparado con nuestra receta secreta de especias. Sabor que enamora en cada bocado.</p>
+    <div class="hero-buttons animate-on-scroll">
+      <a href="#menu" class="btn btn-primary">
+        <span aria-hidden="true">🍗</span> Ver Menú
+      </a>
+      <a
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+      >
+        <span aria-hidden="true">📲</span> Ordenar Ya
+      </a>
+    </div>
+    <div class="hero-stats animate-on-scroll" role="list" aria-label="Estadísticas">
+      @for (stat of stats; track stat.label) {
+        <div class="stat" role="listitem">
+          <span class="stat-number" [attr.data-target]="stat.target">0</span>{{ stat.suffix }}
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span>Descubre más</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>

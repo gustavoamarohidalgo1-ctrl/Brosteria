@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.promos-section {
+  padding: 100px 0;
+  background: var(--dark);
+}
+
+.promos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.promo-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.promo-card:hover {
+  transform: translateY(-4px);
+}
+
+.promo-main {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(231, 76, 60, 0.1));
+  border-color: rgba(245, 166, 35, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.promo-tag {
+  display: inline-block;
+  background: rgba(245, 166, 35, 0.2);
+  color: var(--gold);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.promo-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.promo-small h3 {
+  font-size: 1.3rem;
+}
+
+.promo-card p {
+  color: var(--gray);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.promo-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--gray);
+  font-size: 1.1rem;
+}
+
+.new-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+@media (max-width: 968px) {
+  .promos-grid {
+    grid-template-columns: 1fr;
+  }
+  .promo-main {
+    grid-row: auto;
+  }
+}

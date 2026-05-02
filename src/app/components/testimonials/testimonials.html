@@ -1,0 +1,32 @@
+<section class="testimonials-section" id="testimonios">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">⭐ Testimonios</span>
+      <h2 class="section-title">Lo que dicen <span class="gold">Nuestros Clientes</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (testimonial of testimonials; track testimonial.authorName) {
+        <div class="testimonial-card animate-on-scroll">
+          <div class="stars" role="img" [attr.aria-label]="testimonial.stars + ' estrellas'">
+            {{ getStars(testimonial.stars) }}
+          </div>
+          <p class="testimonial-text">{{ testimonial.text }}</p>
+          <div class="testimonial-author">
+            <div class="author-img-wrapper">
+              @if (testimonial.image) {
+                <img [src]="testimonial.image" [alt]="testimonial.authorName" class="author-img">
+              } @else {
+                <div class="author-avatar">{{ testimonial.authorInitials }}</div>
+              }
+            </div>
+            <div class="author-info">
+              <strong>{{ testimonial.authorName }}</strong>
+              <span>{{ testimonial.authorLabel }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

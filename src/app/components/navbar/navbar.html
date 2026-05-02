@@ -1,0 +1,38 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="container nav-container">
+    <!-- Logo -->
+    <div class="nav-logo" (click)="scrollTo('home')">
+      <span class="logo-icon">🍗</span>
+      <div class="logo-text">
+        <span class="brand">Brostería</span>
+        <span class="sub">del Sabor</span>
+      </div>
+    </div>
+
+    <!-- Store Status Badge (Desktop/Tablet) -->
+    <div class="store-status">
+      <span class="status-dot" [style.background-color]="storeService.statusColor()"></span>
+      <span class="status-text">{{ storeService.statusText() }}</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="nav-links" [class.mobile-open]="isMobileMenuOpen()">
+      <a (click)="scrollTo('home')">Inicio</a>
+      <a (click)="scrollTo('menu')">Menú</a>
+      <a (click)="scrollTo('promociones')">Promos</a>
+      <a (click)="scrollTo('nosotros')">Nosotros</a>
+      <a (click)="scrollTo('contacto')" class="nav-cta">Pedir Ahora</a>
+    </div>
+
+    <!-- Mobile Toggle Button -->
+    <button 
+      class="mobile-toggle" 
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</nav>

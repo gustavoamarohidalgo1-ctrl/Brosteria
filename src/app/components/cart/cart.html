@@ -1,0 +1,54 @@
+<div class="cart-wrapper" [class.open]="isOpen()">
+  <!-- Floating Button -->
+  <button
+    class="cart-fab"
+    (click)="toggleCart()"
+    [attr.aria-label]="'Ver carrito, ' + cartService.totalItems() + ' productos'"
+  >
+    <span class="cart-icon">🛒</span>
+    @if (cartService.totalItems() > 0) {
+      <span class="cart-badge">{{ cartService.totalItems() }}</span>
+    }
+  </button>
+
+  <!-- Side Drawer / Modal -->
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu Pedido 🍗</h3>
+      <button class="btn-close" (click)="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items">
+      @for (item of cartService.items(); track item.name) {
+        <div class="cart-item">
+          <div class="item-info">
+            <span class="item-name">{{ item.name }}</span>
+            <span class="item-price">${{ (item.price * item.quantity).toFixed(2) }}</span>
+          </div>
+          <div class="item-controls">
+            <button (click)="cartService.removeFromCart(item.name)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="cartService.addToCart(item)">+</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-msg">
+          <p>Tu carrito está vacío</p>
+          <span>¡Añade algo delicioso! 🍟</span>
+        </div>
+      }
+    </div>
+
+    @if (cartService.totalItems() > 0) {
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total:</span>
+          <span class="total-price">${{ cartService.totalPrice().toFixed(2) }}</span>
+        </div>
+        <button class="btn-checkout" (click)="checkout()">
+          Pedir por WhatsApp 📲
+        </button>
+      </div>
+    }
+  </div>
+</div>

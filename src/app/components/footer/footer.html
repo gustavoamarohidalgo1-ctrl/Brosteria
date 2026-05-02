@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-icon">🍗</span>
+        <div class="logo-text">
+          <span class="brand">Brostería</span>
+          <span class="sub">del Sabor</span>
+        </div>
+      </div>
+      <p class="brand-desc">
+        El sabor que conquistó tu corazón. Pollo broster crujiente por fuera y jugoso por dentro, preparado con pasión desde hace 15 años.
+      </p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TK</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Enlaces Rápidos</h4>
+      <ul>
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#promociones">Promociones</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-info">
+      <h4>Horario de Atención</h4>
+      <div class="status-badge" [style.background-color]="storeService.isOpen() ? 'rgba(76, 175, 80, 0.1)' : 'rgba(244, 67, 54, 0.1)'">
+        <span class="status-dot" [style.background-color]="storeService.statusColor()"></span>
+        <span [style.color]="storeService.statusColor()">{{ storeService.statusText() }}</span>
+      </div>
+      <p>Lunes a Domingo</p>
+      <p class="hours">11:00 AM - 11:00 PM</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {{ currentYear }} Brostería del Sabor. Todos los derechos reservados.</p>
+      <p class="made-by">Hecho con ❤️ para amantes del pollo</p>
+    </div>
+  </div>
+</footer>
